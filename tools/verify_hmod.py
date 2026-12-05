@@ -56,6 +56,13 @@ def check(path: Path, expected_version: str | None) -> None:
         if any(n.endswith((".hmod", ".wasm", ".minisig")) for n in names):
             errors.append("archive contains another build artifact")
 
+        if "icon.png" in names:
+            info = zf.getinfo("icon.png")
+            if info.file_size > 256 * 1024:
+                errors.append("icon.png is over 256 KiB")
+            if not zf.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n"):
+                errors.append("icon.png is not a PNG")
+
         try:
             meta = tomllib.loads(zf.read("horizon-mod.toml").decode("utf-8"))
         except (KeyError, tomllib.TOMLDecodeError) as exc:

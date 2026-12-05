@@ -21,6 +21,9 @@ FILE_MODE = 0o100644
 
 def sources(manifest: str) -> list[tuple[str, bytes]]:
     files: list[tuple[str, bytes]] = [("horizon-mod.toml", (ROOT / manifest).read_bytes())]
+    icon = ROOT / "icon.png"
+    if icon.is_file():
+        files.append(("icon.png", icon.read_bytes()))
     for top in ("assets", "data"):
         base = ROOT / top
         if not base.is_dir():

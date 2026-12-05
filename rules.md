@@ -226,7 +226,7 @@ day-counter/
 ├── LICENSE
 ├── CHANGELOG.md
 ├── horizon-mod.toml
-├── icon.png                      # 256×256 PNG, ≤ 256 KiB, tidak masuk .hmod
+├── icon.png                      # 256×256 PNG, ≤ 256 KiB, dipakai di .hmod
 ├── data/
 │   ├── daycounter/
 │   │   └── function/
