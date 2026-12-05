@@ -1,5 +1,7 @@
 # Day Counter
 
+<img src="icon.png" width="128" alt="Day Counter icon">
+
 The world's day, on the action bar, where you can see it without opening
 anything.
 
