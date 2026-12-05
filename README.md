@@ -5,6 +5,8 @@ anything.
 
 > **DAY 12**
 
+![Day Counter in game: DAY 0 on the action bar](screenshot.png)
+
 On the first day it reads `DAY 0`, the day after that `DAY 1` — the same number
 `/time query day` gives. It is the world's clock divided by the length of a day,
 so it counts the days the world has been through, and it moves when you sleep.
