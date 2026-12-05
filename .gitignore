@@ -1,0 +1,14 @@
+# Build artifacts — produced only by GitHub Actions (see rules.md).
+/target/
+/dist/
+*.hmod
+*.hmod.minisig
+*.wasm
+*.minisig
+SHA256SUMS
+build-info.json
+
+# Local noise
+__pycache__/
+*.pyc
+.DS_Store

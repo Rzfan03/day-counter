@@ -1,0 +1,9 @@
+id = "daycounter"
+name = "Day Counter"
+version = "0.1.0"
+description = "Shows the world's day on the action bar, so you always know how long you have been out here."
+authors = ["Rzfan03"]
+license = "MIT"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]

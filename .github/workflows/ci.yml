@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ci/check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate source
+        run: python3 tools/validate.py
+
+      - name: Build (CI only)
+        run: python3 tools/build_hmod.py
+
+      - name: Verify package
+        run: python3 tools/verify_hmod.py target/horizon-mod/daycounter.hmod
+
+      - name: Rebuild from clean and prove byte-identical
+        run: |
+          set -euo pipefail
+          cp target/horizon-mod/daycounter.hmod /tmp/daycounter.first.hmod
+          rm -rf target
+          python3 tools/build_hmod.py
+          cmp /tmp/daycounter.first.hmod target/horizon-mod/daycounter.hmod
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daycounter-ci
+          path: target/horizon-mod/daycounter.hmod
+          if-no-files-found: error
